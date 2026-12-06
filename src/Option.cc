@@ -38,6 +38,8 @@
 #include <cstring>
 
 #include "bitfield.h"
+#include "DlAbortEx.h"
+#include "util.h"
 
 namespace aria2 {
 
@@ -121,7 +123,11 @@ int32_t Option::getAsInt(PrefPtr pref) const
     return 0;
   }
   else {
-    return strtol(value.c_str(), nullptr, 10);
+    int32_t result;
+    if (!util::parseIntNoThrow(result, value)) {
+      throw DL_ABORT_EX(std::string(pref->k) + " requires a 32-bit integer.");
+    }
+    return result;
   }
 }
 

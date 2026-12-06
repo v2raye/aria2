@@ -36,6 +36,7 @@
 #define D_RPC_METHOD_IMPL_H
 
 #include "RpcMethod.h"
+#include <iterator>
 
 #include <cassert>
 #include <deque>

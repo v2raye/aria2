@@ -33,6 +33,7 @@
  */
 /* copyright --> */
 #include "json.h"
+#include <iterator>
 
 #include <sstream>
 

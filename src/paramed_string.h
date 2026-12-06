@@ -36,6 +36,7 @@
 #define D_PARAMED_STRING_H
 
 #include "common.h"
+#include <iterator>
 
 #include <string>
 #include <vector>

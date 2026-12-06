@@ -69,7 +69,11 @@ public:
   }
   virtual void digest(unsigned char* md) CXX11_OVERRIDE
   {
+#ifdef HAVE_NETTLE4
+    hash->digest(ctx_.get(), md);
+#else
     hash->digest(ctx_.get(), getDigestLength(), md);
+#endif
   }
 
 private:

@@ -33,6 +33,7 @@
  */
 /* copyright --> */
 #include "HttpServer.h"
+#include <iterator>
 
 #include <sstream>
 

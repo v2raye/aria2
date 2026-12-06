@@ -5,6 +5,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 #include "prefs.h"
+#include "DlAbortEx.h"
 
 namespace aria2 {
 
@@ -53,6 +54,9 @@ void OptionTest::testPutAndGetAsInt()
 
   CPPUNIT_ASSERT(op.defined(PREF_TIMEOUT));
   CPPUNIT_ASSERT_EQUAL((int32_t)1000, op.getAsInt(PREF_TIMEOUT));
+  op.put(PREF_TIMEOUT, "2147483648");
+  CPPUNIT_ASSERT_THROW(op.getAsInt(PREF_TIMEOUT), DlAbortEx);
+  CPPUNIT_ASSERT_EQUAL(INT64_C(2147483648), op.getAsLLInt(PREF_TIMEOUT));
 }
 
 void OptionTest::testPutAndGetAsDouble()

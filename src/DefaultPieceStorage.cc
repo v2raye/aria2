@@ -759,6 +759,9 @@ void DefaultPieceStorage::markPiecesDone(int64_t length)
   else if (length == 0) {
     // TODO this would go to markAllPiecesUndone()
     bitfieldMan_->clearAllBit();
+    for (auto& piece : usedPieces_) {
+      piece->releaseWrCache(wrDiskCache_);
+    }
     usedPieces_.clear();
   }
   else {

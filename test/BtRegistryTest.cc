@@ -1,4 +1,5 @@
 #include "BtRegistry.h"
+#include <iterator>
 
 #include <cppunit/extensions/HelperMacros.h>
 

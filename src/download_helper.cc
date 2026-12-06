@@ -33,6 +33,7 @@
  */
 /* copyright --> */
 #include "download_helper.h"
+#include <iterator>
 
 #include <algorithm>
 #include <sstream>

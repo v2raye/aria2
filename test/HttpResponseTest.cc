@@ -1,4 +1,5 @@
 #include "HttpResponse.h"
+#include <iterator>
 
 #include <iostream>
 

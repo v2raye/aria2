@@ -1,4 +1,5 @@
 #include "util.h"
+#include <iterator>
 
 #include <cmath>
 #include <cstring>

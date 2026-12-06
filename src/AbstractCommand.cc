@@ -33,6 +33,7 @@
  */
 /* copyright --> */
 #include "AbstractCommand.h"
+#include <iterator>
 
 #include <algorithm>
 

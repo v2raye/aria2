@@ -33,6 +33,7 @@
  */
 /* copyright --> */
 #include "RpcMethodImpl.h"
+#include <iterator>
 
 #include <cassert>
 #include <algorithm>

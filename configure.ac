@@ -439,6 +439,8 @@ if test "x$have_openssl" != "xyes"; then
                       [have_libnettle=yes], [have_libnettle=no])
     if test "x$have_libnettle" = "xyes"; then
       AC_DEFINE([HAVE_LIBNETTLE], [1], [Define to 1 if you have libnettle.])
+      AS_IF([$PKG_CONFIG --atleast-version=4 nettle],
+        [AC_DEFINE([HAVE_NETTLE4], [1], [Define for Nettle 4 or newer.])])
     elif test "x$with_libnettle_requested" = "xyes"; then
       ARIA2_DEP_NOT_MET([nettle])
     fi

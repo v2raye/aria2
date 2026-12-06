@@ -1,4 +1,5 @@
 #include "paramed_string.h"
+#include <iterator>
 
 #include <iostream>
 

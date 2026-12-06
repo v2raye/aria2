@@ -33,6 +33,7 @@
  */
 /* copyright --> */
 #include "util.h"
+#include <iterator>
 
 #ifdef __sun
 // For opensolaris, just include signal.h which includes sys/signal.h
@@ -1854,9 +1855,11 @@ int64_t getRealSize(const std::string& sizeWithUnit)
     size.assign(sizeWithUnit.begin(), sizeWithUnit.begin() + p);
   }
   int64_t v;
-  if (!parseLLIntNoThrow(v, size) || v < 0) {
+  if ((p != std::string::npos && p + 1 != sizeWithUnit.size()) ||
+      !parseLLIntNoThrow(v, size) || v < 0) {
     throw DL_ABORT_EX(
-        fmt("Bad or negative value detected: %s", sizeWithUnit.c_str()));
+        fmt("Expected a non-negative integer optionally followed by K or M: %s",
+            sizeWithUnit.c_str()));
   }
   if (INT64_MAX / mult < v) {
     throw DL_ABORT_EX(

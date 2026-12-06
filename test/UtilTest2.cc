@@ -192,6 +192,8 @@ void UtilTest2::testGetRealSize()
   CPPUNIT_ASSERT_EQUAL((int64_t)1_k, util::getRealSize("1K"));
   CPPUNIT_ASSERT_EQUAL((int64_t)4_g, util::getRealSize("4096m"));
   CPPUNIT_ASSERT_EQUAL((int64_t)1_k, util::getRealSize("1k"));
+  CPPUNIT_ASSERT_THROW(util::getRealSize("5.0M"), Exception);
+  CPPUNIT_ASSERT_THROW(util::getRealSize("1MM"), Exception);
   try {
     util::getRealSize("");
     CPPUNIT_FAIL("exception must be thrown.");

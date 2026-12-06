@@ -33,6 +33,7 @@
  */
 /* copyright --> */
 #include "DefaultBtRequestFactory.h"
+#include <iterator>
 
 #include <algorithm>
 

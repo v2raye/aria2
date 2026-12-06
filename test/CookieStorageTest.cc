@@ -1,4 +1,5 @@
 #include "CookieStorage.h"
+#include <iterator>
 
 #include <iostream>
 #include <algorithm>

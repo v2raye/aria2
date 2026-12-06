@@ -33,6 +33,7 @@
  */
 /* copyright --> */
 #include "SocketCore.h"
+#include <iterator>
 
 #ifdef HAVE_IPHLPAPI_H
 #  include <iphlpapi.h>
